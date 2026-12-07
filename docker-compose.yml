@@ -1,0 +1,25 @@
+# Demo VenDe: halaman + chatbot AI dari satu container (ai-service CS BuatinWeb, tanpa Chatwoot).
+#
+#   cp .env.example .env    # isi API key & model
+#   docker compose up -d --build
+#   curl localhost:8101/health   # "llm_providers" harus berisi 9router
+#
+# Arahkan subdomain (misal vende.npaujiana.tech) ke 127.0.0.1:8101 lewat nginx/caddy.
+
+services:
+  ai-vende:
+    build: ${AI_SERVICE_PATH:-../cs-buatinweb/ai-service}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      KNOWLEDGE_DIR: /app/knowledge
+      DEMO_KNOWLEDGE_DIR: /app/knowledge
+      DEMO_STATIC_DIR: /app/site
+    # Satu worker: penghitung demo disimpan di memori proses
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers"]
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+      - ./site:/app/site:ro
+    ports:
+      - "127.0.0.1:8101:8000"
+    mem_limit: 300m

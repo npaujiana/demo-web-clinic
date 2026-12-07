@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+
+# Dependencies
+node_modules/
+.venv/
+
+# Caches
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Excluded media/video assets
+video/
+
+# OS files
+.DS_Store
+Thumbs.db

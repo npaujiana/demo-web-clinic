@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VenDe Aesthetic &amp; Anti-Aging Clinic — Demo</title>
+<meta name="description" content="Klinik estetika &amp; anti-aging oleh dr. Vera W., M.Biomed (AAM). 5 cabang di Aceh &amp; Surabaya. Konsultasi dokter gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFEBE7; --paper:#F8F6F3; --ink:#1E1A18; --muted:#6E6560; --line:#DCD4CD; --clay:#9C6B5E;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --wrap:min(1240px,100% - 3rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{font:300 1rem/1.7 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.eyebrow{font:400 .72rem/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+h2 em,h1 em{font-style:italic}
+h3{font-size:1.5rem}
+p.lede{color:var(--muted);max-width:46ch}
+section{padding-block:clamp(4.5rem,9vw,7.5rem)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.75rem;flex-wrap:wrap}
+.head .eyebrow{display:block;margin-bottom:1rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.75rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);font:400 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:.75rem 1.1rem;font-size:.66rem}
+.link{font:400 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding-bottom:.4rem;border-bottom:1px solid currentColor}
+.wa-ico{width:1.1em;height:1.1em;flex:none}
+
+/* top */
+.demo-bar{background:var(--ink);color:#CFC6BF;text-align:center;padding:.4rem 1rem;font-size:.72rem;letter-spacing:.04em}
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:5rem}
+.logo{text-decoration:none;line-height:1}
+.logo b{display:block;font:600 2rem/1 var(--serif);letter-spacing:.02em}
+.logo small{display:block;font:400 .5rem var(--sans);letter-spacing:.42em;text-transform:uppercase;margin-top:.3rem}
+.nav ul{display:flex;gap:2.5rem;list-style:none;padding:0}
+.nav ul a{text-decoration:none;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+.nav ul a:hover{color:var(--clay)}
+.nav-r{display:flex;justify-content:end;align-items:center;gap:1.5rem}
+.nav-r .branch-btn{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav-r .branch-btn b{color:var(--ink);font-weight:400;border-bottom:1px solid var(--line)}
+@media (max-width:980px){.nav ul{display:none}.nav .wrap{grid-template-columns:1fr auto}.nav-r .btn{display:none}}
+
+/* hero — LYEV: full-bleed photo, serif italic, text left */
+.hero{position:relative;padding:0;min-height:min(86vh,820px);display:grid;align-items:center;background:#DAD4D3}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.hero .wrap{position:relative;padding-block:5rem}
+.hero-copy{max-width:31rem}
+.hero h1{font-size:clamp(3.4rem,7.4vw,6.6rem);font-style:italic;line-height:.98;margin-block:1.4rem 1.6rem;letter-spacing:-.02em}
+.hero p{font-size:1.12rem;color:#4A423E;max-width:30ch}
+.hero .cta{display:flex;align-items:center;gap:2rem;margin-top:2.25rem;flex-wrap:wrap}
+.hero .doc{margin-top:2.5rem;font-size:.88rem;color:#4A423E;max-width:none}
+.hero .doc a{color:var(--ink)}
+.hero .doc small{display:block;font-size:.78rem;color:var(--muted)}
+.hero-branches{position:absolute;left:0;right:0;bottom:1.5rem;text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.hero-branches a{text-decoration:none;color:#4A423E;margin:0 .6rem}
+.hero-branches a:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){
+  .hero{min-height:0;display:block;background:var(--bg)}
+  .hero > img{position:static;height:auto;aspect-ratio:4/4.4;object-position:74% 20%}
+  .hero .wrap{padding-block:2.5rem 3rem}
+  .hero-branches{position:static;padding-bottom:2rem}
+}
+
+/* LYEV press strip -> conferences */
+.strip{padding-block:2.75rem;border-bottom:1px solid var(--line);text-align:center}
+.strip .eyebrow{margin-bottom:1.4rem}
+.strip ul{list-style:none;padding:0;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:baseline}
+.strip li{font:500 1.55rem var(--serif);letter-spacing:.04em}
+.strip li small{font:400 .66rem var(--sans);letter-spacing:.2em;color:var(--muted);margin-left:.4rem;text-transform:uppercase}
+
+/* treatments, considered — 4 photo cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.card{text-align:left;display:grid;gap:1rem;text-decoration:none}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.card h3{font-size:1.45rem}
+.card .n{font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+
+/* area of focus — face hotspots */
+.focus{background:var(--paper)}
+.focus-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.face{position:relative;aspect-ratio:1100/1000;overflow:hidden;background:#D7C2B5}
+.face-in{position:absolute;left:0;top:-20%;width:100%;aspect-ratio:1100/1651}
+.face-in img{width:100%;height:100%}
+.spot{position:absolute;width:2.1rem;height:2.1rem;margin:-1.05rem 0 0 -1.05rem;border-radius:50%;display:grid;place-items:center}
+.spot::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(30,26,24,.15);transition:transform .2s}
+.spot::after{content:"";position:absolute;inset:.35rem;border-radius:50%;border:1px solid rgba(255,255,255,.85);opacity:0;transition:opacity .2s}
+.spot:hover::after,.spot[aria-pressed=true]::after{opacity:1}
+.spot[aria-pressed=true]::before{background:var(--ink);transform:scale(1.15);box-shadow:0 0 0 3px #fff}
+.sel .eyebrow b{color:var(--ink);font-weight:400}
+.sel h3{font-size:clamp(2rem,3.4vw,2.8rem);font-style:italic;margin-block:.6rem 1rem}
+.sel p{color:var(--muted);max-width:42ch}
+.tx{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--line)}
+.tx li{display:grid;grid-template-columns:1fr auto auto;gap:1.25rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.tx .nm{font:500 1.2rem var(--serif)}
+.tx .pr{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.sel .fine{font-size:.78rem;color:var(--muted);margin-top:1.25rem}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:2.5rem}
+.area{border:1px solid var(--line);background:var(--bg);padding:.95rem 1rem;text-align:left;font-size:.8rem;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem;transition:border-color .2s}
+.area::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--clay);flex:none}
+.area:hover{border-color:var(--ink)}
+.area[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.area[aria-pressed=true]::before{background:var(--paper)}
+@media (max-width:980px){
+  /* mobile: face → area chips → result, so switching area needs no scrolling */
+  .focus .wrap{display:flex;flex-direction:column}
+  .focus-grid{display:contents}
+  .face{order:1}.areas{order:2;grid-template-columns:1fr 1fr;margin-top:1rem}.sel{order:3;margin-top:2.5rem}
+  .tx li{grid-template-columns:1fr auto;row-gap:.15rem}
+  .tx .pr{grid-row:2}
+  .tx .btn{grid-column:2;grid-row:1/3}
+}
+
+/* expert */
+.expert{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.expert h2{margin-block:1rem 1.5rem;max-width:17ch}
+.expert p{color:var(--muted);max-width:44ch;margin-bottom:1rem}
+.expert dl{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 2rem;margin-block:2rem 2.5rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.expert dt{font:500 1.7rem var(--serif);line-height:1}
+.expert dd{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#E4D6CC,#CDB7AA);display:grid;place-items:center;text-align:center;color:#6E5A50}
+.portrait span{font:italic 400 5rem var(--serif);line-height:1}
+.portrait small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin-top:1rem}
+@media (max-width:860px){.expert{grid-template-columns:1fr}.portrait{order:-1;max-width:420px}}
+
+/* statement */
+.statement{display:grid;grid-template-columns:1fr 2.2fr;gap:2rem;border-top:1px solid var(--line);padding-top:clamp(4rem,8vw,6rem)}
+.statement h2{font-size:clamp(1.9rem,3.4vw,2.9rem);max-width:24ch}
+.statement p{color:var(--muted);max-width:52ch;margin-top:1.5rem;font-size:.95rem}
+@media (max-width:860px){.statement{grid-template-columns:1fr}}
+
+/* dark split — skin booster */
+.dark{background:var(--ink);color:var(--paper);padding:0;display:grid;grid-template-columns:1fr 1fr}
+.dark .ph{min-height:640px}
+.dark .ph img{width:100%;height:100%;object-fit:cover}
+.dark .txt{padding:clamp(3rem,7vw,6rem);display:flex;flex-direction:column;justify-content:center}
+.dark .eyebrow{color:#A79C95}
+.dark h2{margin-block:1rem 1.25rem}
+.dark p{color:#BDB3AC;max-width:40ch}
+.dark ul{list-style:none;padding:0;margin-block:2rem 2.5rem;border-top:1px solid #3A3431}
+.dark li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid #3A3431;align-items:baseline}
+.dark li b{font:400 1.3rem var(--serif)}
+.dark li span{font-size:.82rem;color:#BDB3AC;white-space:nowrap}
+.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper);align-self:start}
+.dark .btn:hover{background:transparent;color:var(--paper)}
+@media (max-width:860px){.dark{grid-template-columns:1fr}.dark .ph{min-height:0;aspect-ratio:4/4}}
+
+/* price list */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem 2rem;border-bottom:1px solid var(--line);margin-bottom:.5rem}
+.tab{padding:.9rem 0;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.plist{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:4rem}
+.plist li{display:grid;grid-template-columns:1fr auto auto;gap:1.25rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.plist .nm{font:500 1.25rem var(--serif)}
+.plist .pr{font-size:.88rem;white-space:nowrap;text-align:right}
+.plist .pr small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.plist .bk{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid currentColor}
+.note{font-size:.78rem;color:var(--muted);margin-top:1.5rem}
+@media (max-width:860px){.plist{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{background:#E7E0D9}
+.rev-grid{display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,5rem)}
+.rev-grid h2{margin-block:1rem}
+.rev-grid .side p{color:var(--muted);font-size:.9rem;max-width:30ch}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3rem}
+.quotes blockquote{font:italic 400 1.45rem/1.3 var(--serif);border-top:1px solid #CFC5BC;padding-top:1.25rem}
+.quotes cite{display:block;font:400 .66rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.9rem;font-style:normal}
+@media (max-width:860px){.rev-grid,.quotes{grid-template-columns:1fr}}
+
+/* locations — Cienega cards */
+.locs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.loc{background:var(--paper);border:1px solid var(--line);padding:1.5rem 1.25rem;display:grid;gap:.75rem;align-content:start}
+.loc[data-mine]{border-color:var(--ink)}
+.loc .eyebrow{font-size:.62rem}
+.loc h3{font-size:1.7rem}
+.loc address{font-style:normal;font-size:.84rem;color:var(--muted);min-height:6.2em}
+.loc .btn{width:100%}
+@media (max-width:1100px){.locs{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.locs{grid-template-columns:1fr}.loc address{min-height:0}}
+
+/* skincare — ZAP: own products on homepage */
+.skin{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.skin .ph{aspect-ratio:4/5;overflow:hidden}
+.skin .ph img{width:100%;height:100%;object-fit:cover}
+.skin h2{margin-block:1rem 1.25rem}
+.skin p{color:var(--muted);max-width:44ch}
+.prods{list-style:none;padding:0;margin-block:2rem;border-top:1px solid var(--line)}
+.prods li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prods b{font:500 1.25rem var(--serif)}
+.prods span{font-size:.72rem;letter-spacing:.12em;color:var(--muted)}
+.market{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (max-width:860px){.skin{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#BDB3AC;padding-block:4.5rem 7rem;font-size:.85rem}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem}
+footer .logo{color:var(--paper)}
+footer .tag{font:italic 400 1.4rem/1.3 var(--serif);color:var(--paper);margin-top:1.5rem;max-width:18ch}
+footer h4{font:400 .68rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--paper);margin-bottom:1rem}
+footer ul{list-style:none;padding:0;display:grid;gap:.45rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+footer .credit{grid-column:1/-1;border-top:1px solid #3A3431;padding-top:1.5rem;font-size:.72rem}
+@media (max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+/* branch modal — LYEV "Select your location" */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,26,24,.45);display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-box{background:var(--paper);width:min(520px,100%);padding:3rem 2.5rem 2.25rem;text-align:center;position:relative}
+.modal-box .logo{display:inline-block;margin-bottom:1.75rem}
+.modal-box h2{font-size:2.2rem}
+.modal-box p{color:var(--muted);font-size:.92rem;margin-block:.5rem 1.75rem}
+.modal-box .grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.modal-box .grid .btn:last-child{grid-column:1/-1}
+.modal-box small{display:block;font-size:.75rem;color:var(--muted);margin-top:1.25rem}
+.modal-x{position:absolute;top:1rem;right:1rem;width:2rem;height:2rem;border:1px solid var(--ink);font-size:1.1rem;line-height:1}
+
+/* mobile sticky bar — Cienega */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:40}
+  .mbar .btn{padding:1.1rem}
+  .fab{display:none!important}
+}
+
+/* chat — WhatsApp-style UI dengan palet VenDe */
+.fab{position:fixed;right:1.5rem;bottom:1.5rem;z-index:40;display:flex;align-items:center;gap:.6rem;background:var(--ink);color:var(--paper);border-radius:999px;padding:.85rem 1.35rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 12px 30px -12px rgba(30,26,24,.6)}
+.chat{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;width:min(390px,calc(100vw - 1.5rem));height:min(620px,calc(100dvh - 3rem));background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(30,26,24,.5);display:grid;grid-template-rows:auto 1fr auto;transition:transform .25s,opacity .25s;transform-origin:bottom right}
+.chat[hidden]{display:grid;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
+@media (max-width:760px){.chat{right:.75rem;bottom:.75rem}}
+.chat-head{background:var(--ink);color:var(--paper);padding:.85rem 1rem;display:flex;align-items:center;gap:.75rem}
+.chat-ava{position:relative;width:40px;height:40px;border-radius:50%;background:var(--clay);color:var(--paper);display:grid;place-items:center;font:600 1.15rem var(--serif);letter-spacing:.02em;flex:none}
+.chat-ava i{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#CFC6BF;border:2px solid var(--ink)}
+.chat-head b{font:500 1.15rem var(--serif);display:block;line-height:1.15;letter-spacing:.01em}
+.chat-head small{display:block;font-size:.7rem;color:#A79C95;letter-spacing:.02em;margin-top:.1rem}
+.chat-head button{margin-left:auto;color:var(--paper);font-size:1.35rem;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.chat-head button:hover{background:rgba(248,246,243,.1)}
+.chat-log{overflow-y:auto;padding:1rem .95rem;display:flex;flex-direction:column;gap:.45rem;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23DCD4CD' stroke-opacity='0.55' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Cpath d='M44 12l4 4-4 4-4-4z'/%3E%3Cpath d='M12 48q4-4 8 0'/%3E%3Ccircle cx='48' cy='46' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.chat-day{align-self:center;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .75rem;border-radius:999px;margin-bottom:.3rem}
+.msg{position:relative;max-width:82%;padding:.55rem .8rem .4rem;font-size:.86rem;line-height:1.48;box-shadow:0 1px 2px rgba(30,26,24,.06);animation:in .2s both;word-wrap:break-word}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.msg.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:0 12px 12px 12px;margin-left:6px}
+.msg.bot::before,.msg.bot::after{content:"";position:absolute;top:-1px;left:-7px;width:7px;height:10px;clip-path:polygon(0 0,100% 0,100% 100%);background:var(--line)}
+.msg.bot::after{top:0;left:-5px;width:6px;height:8px;background:var(--paper)}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:12px 0 12px 12px;margin-right:6px}
+.msg.me::before{content:"";position:absolute;top:0;right:-6px;width:7px;height:10px;clip-path:polygon(0 0,100% 0,0 100%);background:var(--ink)}
+.msg-meta{display:flex;align-items:center;justify-content:flex-end;gap:.25rem;font-size:.64rem;line-height:1;margin-top:.25rem;color:var(--muted)}
+.msg.me .msg-meta{color:#A79C95}
+.msg-meta svg{width:14px;height:14px;color:var(--clay)}
+.chat-link{color:var(--clay);text-decoration:underline;text-underline-offset:2px;font-weight:400;word-break:break-word}
+.chat-link:hover{color:var(--ink)}
+.msg ul{padding-left:1.1rem;margin-top:.35rem}
+.msg .btn{margin-top:.7rem}
+.msg input[type=date]{font:inherit;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;margin-top:.5rem;width:100%;background:var(--bg)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem}
+.opt{border:1px solid var(--ink);border-radius:999px;padding:.4rem .85rem;font-size:.76rem;background:var(--paper)}
+.opt:hover{background:var(--ink);color:var(--paper)}
+.typing{display:flex;gap:4px;padding:.35rem 0}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.chat-form{display:flex;align-items:center;gap:.55rem;padding:.6rem .75rem;border-top:1px solid var(--line);background:var(--bg)}
+.chat-form input{flex:1;font:inherit;font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;background:var(--paper)}
+.chat-form input:focus{outline:none;border-color:var(--clay)}
+.chat-form button{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;transition:background .2s}
+.chat-form button:hover{background:var(--clay)}
+.chat-form button svg{width:17px;height:17px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo konsep untuk VenDe, bukan situs resmi. Harga indikatif. Foto stok dari Pexels, testimoni masih contoh.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="VenDe beranda"><b>VenDe</b><small>Aesthetic &amp; Anti-Aging</small></a>
+    <ul>
+      <li><a href="#treatment">Treatment</a></li>
+      <li><a href="#dokter">dr. Vera</a></li>
+      <li><a href="#cabang">Cabang</a></li>
+      <li><a href="#skincare">Skincare</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="branch-btn" data-modal>Cabang: <b id="my-branch">Pilih</b></button>
+      <button class="btn sm" data-chat="book">Booking</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO: LYEV layout + Cienega doctor line & location links -->
+<section class="hero">
+  <img src="img/hero.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">VenDe Aesthetic Clinic · Aceh &amp; Surabaya</span>
+      <h1>Kulit sehat, versi terbaikmu.</h1>
+      <p>Perawatan estetika medis yang dimulai dari konsultasi dokter, gratis.</p>
+      <div class="cta">
+        <button class="btn" data-chat="book">Booking sekarang</button>
+        <a class="link" href="#treatment">Lihat treatment</a>
+      </div>
+      <p class="doc">Dokter utama <a href="#dokter">dr. Vera W., M.Biomed (AAM)</a><small>Dipl. CIBTAC · 10+ tahun di bidang estetika</small></p>
+    </div>
+  </div>
+  <nav class="hero-branches" aria-label="Cabang" id="hero-branches"></nav>
+</section>
+
+<!-- LYEV "featured in" strip -> conferences -->
+<div class="strip">
+  <div class="wrap">
+    <p class="eyebrow">dr. Vera hadir di konferensi estetika internasional</p>
+    <ul>
+      <li>IMCAS<small>Paris 2025</small></li>
+      <li>AMWC<small>Jepang</small></li>
+      <li>AMWC<small>Korea 2025</small></li>
+      <li>ASLS<small>Bangkok 2026</small></li>
+    </ul>
+  </div>
+</div>
+
+<!-- LYEV "Treatments, considered" -->
+<section id="treatment">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Koleksi treatment</span><h2>Perawatan, <em>dipilih dokter.</em></h2></div>
+      <a class="link" href="#harga">Lihat semua harga</a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- LYEV "Area of focus" -->
+<section class="focus" id="area">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Area of focus</span><h2>Area mana yang ingin <em>kamu perbaiki?</em></h2></div>
+    </div>
+    <div class="focus-grid">
+      <div class="face">
+        <div class="face-in" id="spots"><img src="img/face.jpg" alt="Wajah model dengan titik area masalah kulit yang bisa dipilih" loading="lazy"></div>
+      </div>
+      <div class="sel" aria-live="polite">
+        <span class="eyebrow">Pilihan <b id="sel-no">01</b></span>
+        <h3 id="sel-name"></h3>
+        <p id="sel-desc"></p>
+        <ul class="tx" id="sel-tx"></ul>
+        <p class="fine">Rekomendasi awal. Treatment yang tepat ditentukan dokter saat konsultasi gratis.</p>
+      </div>
+    </div>
+    <div class="areas" id="areas" role="group" aria-label="Pilih area masalah kulit"></div>
+  </div>
+</section>
+
+<!-- LYEV "Our expert" -->
+<section id="dokter">
+  <div class="wrap expert">
+    <div>
+      <span class="eyebrow">Pendiri &amp; dokter utama</span>
+      <h2>Ditangani langsung <em>tim dr. Vera W.</em></h2>
+      <p>dr. Vera W., M.Biomed (AAM), Dipl. CIBTAC, membangun VenDe dari Bireuen hingga Surabaya. Ia rutin mengikuti konferensi estetika internasional dan membawa tekniknya ke setiap cabang.</p>
+      <p>Alat yang dipakai bersertifikat, sebagian besar didatangkan dari Korea Selatan.</p>
+      <dl>
+        <div><dt>10+</dt><dd>tahun di bidang estetika</dd></div>
+        <div><dt>5</dt><dd>cabang di Aceh &amp; Surabaya</dd></div>
+        <div><dt>±7</dt><dd>tahun Vende Skincare</dd></div>
+        <div><dt>Gratis</dt><dd>konsultasi dokter</dd></div>
+      </dl>
+      <button class="btn" data-chat="consult">Konsultasi gratis</button>
+    </div>
+    <div class="portrait"><div><span>V</span><small>Foto dr. Vera W.<br>(dari klien)</small></div></div>
+  </div>
+</section>
+
+<!-- LYEV "No two faces" -->
+<div class="wrap statement">
+  <span class="eyebrow">Cara kami bekerja</span>
+  <div>
+    <h2>Tidak ada dua wajah yang sama. Karena itu kami <em>konsultasi dulu,</em> baru merekomendasikan.</h2>
+    <p>Setiap kunjungan dimulai dengan konsultasi dokter untuk memahami kondisi kulit, riwayat, dan tujuanmu. Setelah itu dokter menyusun rencana perawatan, tanpa paksaan mengambil paket.</p>
+  </div>
+</div>
+
+<!-- LYEV dark split -->
+<section class="dark" id="skin-booster" style="margin-top:clamp(4.5rem,9vw,7.5rem)">
+  <div class="ph"><img src="img/booster.jpg" alt="" loading="lazy"></div>
+  <div class="txt">
+    <span class="eyebrow">Program unggulan</span>
+    <h2>Skin Booster, <em>hidrasi dari dalam.</em></h2>
+    <p>Nutrisi disuntikkan langsung ke kulit agar tampak lebih lembap, cerah, dan kenyal.</p>
+    <ul id="booster-list"></ul>
+    <button class="btn" data-chat="book" data-arg="salmon">Booking Skin Booster</button>
+  </div>
+</section>
+
+<!-- price list -->
+<section id="harga">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Daftar harga</span><h2>Mulai dari, <em>transparan.</em></h2></div>
+      <p class="lede">Harga akhir ditentukan setelah konsultasi dokter.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Kategori treatment"></div>
+    <ul class="plist" id="plist"></ul>
+    <p class="note">Harga indikatif dari sumber publik, perlu dikonfirmasi ke admin cabang.</p>
+  </div>
+</section>
+
+<!-- LYEV reviews -->
+<section class="reviews">
+  <div class="wrap rev-grid">
+    <div class="side">
+      <span class="eyebrow">Ulasan</span>
+      <h2>Dipercaya di <em>Aceh &amp; Surabaya.</em></h2>
+      <p>Contoh tampilan. Bagian ini nanti diisi ulasan Google Maps asli dari tiap cabang.</p>
+    </div>
+    <div class="quotes">
+      <blockquote>“Dokternya menjelaskan dulu sebelum mulai, jadi saya tidak ragu.”<cite>Contoh · Banda Aceh</cite></blockquote>
+      <blockquote>“Konsultasinya gratis dan tidak dipaksa ambil paket.”<cite>Contoh · Surabaya</cite></blockquote>
+      <blockquote>“Flek saya memudar bertahap setelah beberapa sesi.”<cite>Contoh · Bireuen</cite></blockquote>
+      <blockquote>“Admin WhatsApp cepat membalas soal jadwal.”<cite>Contoh · Langsa</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- Cienega locations -->
+<section id="cabang">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Buka setiap hari</span><h2>5 cabang, <em>2 provinsi.</em></h2></div>
+      <p class="lede">Tiap cabang punya admin WhatsApp sendiri. Booking langsung masuk ke cabang pilihanmu.</p>
+    </div>
+    <div class="locs" id="locs"></div>
+  </div>
+</section>
+
+<!-- ZAP: own skincare on homepage -->
+<section id="skincare" style="background:var(--paper)">
+  <div class="wrap skin">
+    <div class="ph"><img src="img/skincare.jpg" alt="" loading="lazy"></div>
+    <div>
+      <span class="eyebrow">Vende Skincare · BPOM</span>
+      <h2>Lanjutkan perawatan <em>di rumah.</em></h2>
+      <p>Diformulasikan oleh dr. Vera W. dan sudah berjalan sekitar 7 tahun.</p>
+      <ul class="prods" id="prods"></ul>
+      <div class="market">
+        <a class="btn" href="https://shopee.co.id/vendeskincare" target="_blank" rel="noopener">Shopee</a>
+        <a class="btn line" href="https://www.tokopedia.com/vende-skincare" target="_blank" rel="noopener">Tokopedia</a>
+        <a class="btn line" href="https://www.tiktok.com/@vende_skincare" target="_blank" rel="noopener">TikTok Shop</a>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.85rem"><a class="link" href="https://wa.me/6282168805242?text=Halo%2C%20saya%20ingin%20info%20program%20reseller%2Fagen%20Vende%20Skincare" target="_blank" rel="noopener">Jadi reseller</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#" class="logo"><b>VenDe</b><small>Aesthetic &amp; Anti-Aging</small></a>
+      <p class="tag">Perawatan estetika medis oleh dr. Vera W.</p>
+    </div>
+    <div><h4>Treatment</h4><ul id="f-cats"></ul></div>
+    <div><h4>Cabang</h4><ul id="f-branches"></ul></div>
+    <div>
+      <h4>Kontak</h4>
+      <ul>
+        <li>Setiap hari, 10.00–17.00</li>
+        <li><a href="https://wa.me/6285262537876" target="_blank" rel="noopener">Admin konsultasi dr. Vera</a></li>
+        <li><a href="https://wa.me/6282215522494" target="_blank" rel="noopener">Layanan komplain</a></li>
+        <li><a href="https://www.instagram.com/vende_clinics/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@vende_clinics" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+    <p class="credit">Demo konsep. Foto: Pexels (PNW Production, Artem Podrez, Anna Shvets, Gustavo Fring, Mikhail Nilov). Ganti dengan foto klinik asli sebelum dipublikasikan.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-x" id="modal-x" aria-label="Tutup">×</button>
+    <span class="logo"><b>VenDe</b><small>Aesthetic &amp; Anti-Aging</small></span>
+    <h2 id="modal-title">Pilih cabangmu</h2>
+    <p>Booking dan chat akan diteruskan ke admin cabang ini.</p>
+    <div class="grid" id="modal-grid"></div>
+    <small>Pilihanmu disimpan di perangkat ini.</small>
+  </div>
+</div>
+
+<div class="mbar">
+  <button class="btn line" style="background:var(--paper)" data-chat="menu">Chat</button>
+  <button class="btn" data-chat="book">Booking</button>
+</div>
+
+<button class="fab" data-chat="menu"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12Z"/></svg>Chat dengan kami</button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Chat Admin VenDe" hidden>
+  <div class="chat-head">
+    <div class="chat-ava" aria-hidden="true">V<i></i></div>
+    <div><b>Admin VenDe</b><small id="chat-sub">Online · Admin cabang</small></div>
+    <button id="chat-close" aria-label="Tutup chat">×</button>
+  </div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" autocomplete="off" placeholder="Ketik pesan..." aria-label="Pesan">
+    <button aria-label="Kirim"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 20.9 12.9a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.1l1.7 5.7 9.8 1.6-9.8 1.6L2 19.3a1 1 0 0 0 1.4 1.1Z"/></svg></button>
+  </form>
+</div>
+
+<script>
+// ---------- data (riset-vende.md) ----------
+const CATS = {facial:'Facial & Peeling', laser:'Laser', booster:'Skin Booster', injeksi:'Injeksi', antiaging:'Anti-aging', infus:'Infus & vitamin'};
+const T = {
+  facial:  {n:'Facial Glow', c:'facial', p:150000},
+  peeling: {n:'Peeling', c:'facial', p:300000, to:500000},
+  ndyag:   {n:'Laser Nd-YAG Glow', c:'laser', p:900000},
+  acne:    {n:'Laser Acne', c:'laser', p:750000},
+  salmon:  {n:'Skin Booster DNA Salmon', c:'booster', p:2000000},
+  pink:    {n:'Skin Booster Pink Glow', c:'booster', p:2800000},
+  scar:    {n:'Skin Booster Subsisi Scar', c:'booster', p:3000000},
+  botox:   {n:'Botox Ujung Mata', c:'injeksi', p:1500000},
+  pore:    {n:'Baby Skin Pore Eraser Injection', c:'injeksi', p:2500000},
+  flek:    {n:'Injeksi Flek Eropa', c:'injeksi', p:3000000},
+  filler:  {n:'Filler Dagu', c:'injeksi', p:3000000},
+  collagen:{n:'Collagen Stimulator Korea', c:'antiaging', p:7000000},
+  hifu:    {n:'Terapi HIFU', c:'antiaging', p:2500000},
+  thread:  {n:'Thread Lift Hidung', c:'antiaging', p:3500000},
+  infus:   {n:'Infus Whitening', c:'infus', p:850000},
+  vitc:    {n:'Suntik Vitamin C', c:'infus', p:250000},
+};
+const CARDS = [
+  {n:'Facial & Peeling', img:'cat-facial', cats:['facial']},
+  {n:'Laser', img:'cat-laser', cats:['laser']},
+  {n:'Injeksi & Skin Booster', img:'cat-injeksi', cats:['injeksi','booster']},
+  {n:'Anti-aging & Infus', img:'cat-antiaging', cats:['antiaging','infus']},
+];
+// x,y = % position on img/face.jpg (1100x1651)
+const CONCERNS = [
+  {id:'jerawat', n:'Jerawat', x:40, y:25.5, d:'Jerawat aktif dan beruntusan. Dirawat dengan membersihkan pori dan meredakan peradangan.', t:['acne','peeling','facial']},
+  {id:'kerutan', n:'Kerutan & garis halus', x:59.5, y:31.5, d:'Garis di ujung mata dan dahi yang muncul karena ekspresi dan usia.', t:['botox','salmon']},
+  {id:'flek', n:'Flek hitam', x:37, y:35, d:'Noda gelap akibat paparan matahari atau hormon, dipudarkan secara bertahap.', t:['flek','ndyag','peeling']},
+  {id:'pori', n:'Pori besar', x:44.5, y:37, d:'Pori yang tampak jelas di hidung dan pipi, dibuat tampak lebih halus.', t:['pore','ndyag']},
+  {id:'bekas', n:'Bekas jerawat', x:56.5, y:40.5, d:'Bekas cekung atau kemerahan setelah jerawat sembuh.', t:['scar','peeling','ndyag']},
+  {id:'kusam', n:'Kulit kusam', x:35.5, y:41.5, d:'Kulit tampak lelah dan tidak merata. Dibuat lebih cerah dan lembap.', t:['facial','pink','infus','vitc']},
+  {id:'kendur', n:'Kulit kendur & kontur', x:45, y:48, d:'Pipi, rahang, dan dagu yang mulai turun. Dikencangkan dari lapisan dalam.', t:['collagen','hifu','thread','filler']},
+];
+const BR = [
+  {id:'bireuen', n:'Bireuen', tag:'Klinik pusat', a:'Jln. Banda Aceh–Medan, Cot Gapu, Kota Juang, Kab. Bireuen, Aceh', wa:'6281396492638', ig:'vende_clinics'},
+  {id:'bandaaceh', n:'Banda Aceh', tag:'Aceh', a:'Jl. Dr. Mr. Mohd Hasan No. 300, Batoh, Kec. Lueng Bata, Kota Banda Aceh 23245', wa:'6281274070336', ig:'vendeclinic.bandaaceh'},
+  {id:'takengon', n:'Takengon', tag:'Aceh Tengah', a:'Jl. Raya Bireuen–Takengon Km. 100, Mongal, Kec. Bebesen, Kab. Aceh Tengah 24471', wa:'6285155132475', ig:'vendeaestheticclinic.takengon'},
+  {id:'langsa', n:'Langsa', tag:'Aceh', a:'Jl. Jenderal Ahmad Yani, Dusun Mesjid, Birem Puntong, Kec. Langsa Baro, Kota Langsa 22451', wa:'6282294516652', ig:'vendeclinic.langsa'},
+  {id:'surabaya', n:'Surabaya', tag:'Cabang baru', a:'Jl. Mayjen Sungkono No. 154, Dukuh Pakis, Surabaya 60225', wa:'6282371624848', ig:'vendeclinic.surabaya'},
+];
+const SKIN = [
+  {n:'Sunscreen Glow White', bpom:'NA18211700659'},
+  {n:'Milk Cleansing Glow', bpom:'NA18231200618'},
+  {n:'Sunscreen Spray', bpom:'NA18211701569'},
+];
+const WA_CONSULT = '6285262537876';
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+const price = t => !t.p ? 'Tanya admin' : t.to ? `${rp(t.p)}–${rp(t.to)}` : rp(t.p);
+const wa = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+const pad = n => String(n).padStart(2, '0');
+const WA_SVG = '<svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>';
+
+// ---------- branch preference (LYEV location modal) ----------
+let myBranch = BR.find(b => b.id === localStorage.getItem('vende-branch')) || null;
+const branchSub = () => myBranch ? 'Online · Admin ' + myBranch.n : 'Online · Admin cabang';
+function setBranch(b) {
+  myBranch = b; localStorage.setItem('vende-branch', b.id);
+  $('#my-branch').textContent = b.n; $('#chat-sub').textContent = branchSub();
+  renderLocs();
+}
+const modal = $('#modal');
+$('#modal-grid').innerHTML = BR.map(b => `<button class="btn ${b.id === 'surabaya' ? '' : 'line'}" data-pick="${b.id}">${b.n}</button>`).join('');
+$('#modal-grid').addEventListener('click', e => { const id = e.target.dataset.pick; if (id) { setBranch(BR.find(b => b.id === id)); modal.hidden = true; } });
+$('#modal-x').onclick = () => { modal.hidden = true; sessionStorage.setItem('vende-modal', '1'); };
+modal.addEventListener('click', e => { if (e.target === modal) $('#modal-x').click(); });
+document.querySelectorAll('[data-modal]').forEach(b => b.onclick = () => modal.hidden = false);
+if (myBranch) setBranch(myBranch);
+else if (!sessionStorage.getItem('vende-modal')) setTimeout(() => modal.hidden = false, 900);
+
+// ---------- static renders ----------
+$('#hero-branches').innerHTML = BR.map(b => `<a href="#cabang">${b.n}</a>`).join('·');
+$('#cards').innerHTML = CARDS.map(c => `
+  <a class="card" href="#harga" data-cat="${c.cats[0]}">
+    <div class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy"></div>
+    <div class="meta"><h3>${c.n}</h3><span class="n">${pad(Object.values(T).filter(t => c.cats.includes(t.c)).length)}</span></div>
+  </a>`).join('');
+$('#cards').addEventListener('click', e => { const a = e.target.closest('[data-cat]'); if (a) { cat = a.dataset.cat; renderPrices(); } });
+$('#booster-list').innerHTML = ['salmon','pink','scar'].map(k => `<li><b>${T[k].n.replace('Skin Booster ', '')}</b><span>mulai ${rp(T[k].p)}</span></li>`).join('');
+$('#prods').innerHTML = SKIN.map(s => `<li><b>${s.n}</b><span>BPOM ${s.bpom}</span></li>`).join('');
+$('#f-cats').innerHTML = Object.entries(CATS).map(([k, v]) => `<li><a href="#harga" data-cat="${k}">${v}</a></li>`).join('');
+$('#f-cats').addEventListener('click', e => { if (e.target.dataset.cat) { cat = e.target.dataset.cat; renderPrices(); } });
+$('#f-branches').innerHTML = BR.map(b => `<li><a href="#cabang">${b.n}</a></li>`).join('');
+
+// ---------- area of focus ----------
+function pickArea(id) {
+  const i = CONCERNS.findIndex(c => c.id === id), c = CONCERNS[i];
+  document.querySelectorAll('[data-area]').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === id));
+  $('#sel-no').textContent = pad(i + 1);
+  $('#sel-name').textContent = c.n;
+  $('#sel-desc').textContent = c.d;
+  $('#sel-tx').innerHTML = c.t.map(k => `<li><span class="nm">${T[k].n}</span><span class="pr">${T[k].p ? 'mulai ' : ''}${price(T[k])}</span><button class="btn sm line" data-chat="book" data-arg="${k}">Booking</button></li>`).join('');
+}
+$('#spots').insertAdjacentHTML('beforeend', CONCERNS.map(c => `<button class="spot" style="left:${c.x}%;top:${c.y}%" data-area="${c.id}" aria-label="${c.n}" title="${c.n}"></button>`).join(''));
+$('#areas').innerHTML = CONCERNS.map(c => `<button class="area" data-area="${c.id}" aria-pressed="false">${c.n}</button>`).join('');
+document.addEventListener('click', e => { const a = e.target.closest('[data-area]'); if (a) pickArea(a.dataset.area); });
+pickArea('flek');
+
+// ---------- price list ----------
+let cat = 'facial';
+function renderPrices() {
+  $('#tabs').innerHTML = Object.entries(CATS).map(([k, v]) => `<button class="tab" data-tab="${k}" aria-pressed="${k === cat}">${v}</button>`).join('');
+  $('#plist').innerHTML = Object.entries(T).filter(([, t]) => t.c === cat).map(([k, t]) => `
+    <li><span class="nm">${t.n}</span>
+      <span class="pr">${price(t)}${t.p ? '<small>mulai dari</small>' : ''}</span>
+      <button class="bk" data-chat="book" data-arg="${k}">Booking</button></li>`).join('');
+}
+$('#tabs').addEventListener('click', e => { if (e.target.dataset.tab) { cat = e.target.dataset.tab; renderPrices(); } });
+renderPrices();
+
+// ---------- locations (Cienega cards) ----------
+function renderLocs() {
+  $('#locs').innerHTML = BR.map(b => `
+    <article class="loc" ${myBranch && myBranch.id === b.id ? 'data-mine' : ''}>
+      <span class="eyebrow">${myBranch && myBranch.id === b.id ? 'Cabang pilihanmu' : b.tag}</span>
+      <h3>${b.n}</h3>
+      <address>${b.a}</address>
+      <a class="btn sm line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('VenDe Clinic ' + b.a)}">Petunjuk arah</a>
+      <a class="btn sm" target="_blank" rel="noopener" href="${wa(b.wa, `Halo admin VenDe ${b.n}, saya ingin booking/konsultasi.`)}">Booking di ${b.n}</a>
+    </article>`).join('');
+}
+renderLocs();
+
+// =====================================================================
+// CHATBOT — semua pertanyaan dijawab backend (ai-service POST /demo/chat).
+// Di browser hanya ada form booking (hasilnya link WA), tanpa jawaban skrip.
+// =====================================================================
+const chat = $('#chat'), log = $('#chat-log'), form = $('#chat-form'), input = $('#chat-input');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pending = null, started = false;
+
+const scroll = () => log.scrollTop = log.scrollHeight;
+const TYPING = '<span class="typing"><i></i><i></i><i></i></span>';
+const TICK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8.5 4.5 11.5 10.5 4.5"/><path d="M6.5 11.5 14.5 4.5"/></svg>';
+const nowTime = () => new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}).replace('.', ':');
+const formatReply = text => esc(text)
+  .replace(/https?:\/\/[^\s<]+|(?:shopee\.co\.id|tokopedia\.com)\/[^\s<]+|\b08\d{2}[-\s]?\d{4}[-\s]?\d{3,5}\b/g, m => {
+    const clean = m.replace(/[.,!?;:)]+$/, ''), tail = m.slice(clean.length);
+    if (clean.startsWith('08')) {
+      const waNum = '62' + clean.slice(1).replace(/[-\s]/g, '');
+      return `<a class="chat-link" target="_blank" rel="noopener" href="https://wa.me/${waNum}">${clean}</a>${tail}`;
+    }
+    const href = clean.startsWith('http') ? clean : 'https://' + clean;
+    const label = /google\.com\/maps|maps\.app\.goo\.gl/i.test(clean) ? 'Buka Google Maps' : clean;
+    return `<a class="chat-link" target="_blank" rel="noopener" href="${href}">${label}</a>${tail}`;
+  })
+  .replace(/\n/g, '<br>');
+
+const CHAT_STORE = 'vende-chat';
+const newSession = () => crypto.randomUUID?.() ?? (Date.now().toString(36) + Math.random().toString(36).slice(2));
+const savedChat = (() => { try { return JSON.parse(sessionStorage.getItem(CHAT_STORE) || 'null'); } catch { return null; } })();
+const SESSION = savedChat?.sid || newSession();
+let aiHistory = Array.isArray(savedChat?.history) ? savedChat.history : [];
+let chatMsgs = Array.isArray(savedChat?.msgs) ? savedChat.msgs : [];
+function saveChat() {
+  try { sessionStorage.setItem(CHAT_STORE, JSON.stringify({sid: SESSION, history: aiHistory.slice(-6), msgs: chatMsgs.slice(-40)})); } catch {}
+}
+
+function bubble(html, who) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; log.append(d); scroll(); return d; }
+function renderMsg(who, html, time) {
+  return bubble(`<div class="msg-body">${html}</div><span class="msg-meta">${time}${who === 'me' ? TICK_SVG : ''}</span>`, who);
+}
+async function bot(html) {
+  const t = bubble(TYPING, 'bot');
+  $('#chat-sub').textContent = 'sedang mengetik...';
+  try {
+    await new Promise(r => setTimeout(r, RM ? 0 : 400 + Math.min(html.length, 300)));
+    const time = nowTime();
+    t.innerHTML = `<div class="msg-body">${html}</div><span class="msg-meta">${time}</span>`;
+    if (!html.includes('<input')) { chatMsgs.push({who: 'bot', html, time}); saveChat(); }
+    scroll(); return t;
+  } finally {
+    $('#chat-sub').textContent = branchSub();
+  }
+}
+const me = text => {
+  const html = esc(text), time = nowTime();
+  chatMsgs.push({who: 'me', html, time}); saveChat();
+  return renderMsg('me', html, time);
+};
+function opts(list) {
+  const row = document.createElement('div'); row.className = 'opts';
+  list.forEach(([label, fn]) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.type = 'button'; b.textContent = label;
+    b.onclick = () => { row.remove(); me(label); pending = null; fn(); };
+    row.append(b);
+  });
+  log.append(row); scroll();
+}
+function ask(placeholder, fn) { pending = fn; input.placeholder = placeholder; input.focus(); }
+const waBtn = (num, text, label) => `<a class="btn sm" target="_blank" rel="noopener" href="${wa(num, text)}">${WA_SVG} ${label}</a>`;
+
+// booking: nama → treatment → tanggal → cabang (skipped if already chosen) → WA admin cabang
+async function book(tKey, branch) {
+  const s = {t: tKey ? T[tKey].n : null, b: branch || myBranch};
+  await bot(`Oke, kita siapkan booking${s.t ? ` <b>${s.t}</b>` : ''}. Nama kamu siapa?`);
+  ask('Nama lengkap', nama => { s.nama = nama; s.t ? askDate() : askTreatment(); });
+
+  async function askTreatment() {
+    await bot('Treatment kategori apa?');
+    opts([...Object.entries(CATS).map(([k, v]) => [v, async () => {
+      await bot('Pilih treatment:');
+      opts(Object.values(T).filter(t => t.c === k).map(t => [t.n, () => { s.t = t.n; askDate(); }]));
+    }]), ['Belum tahu, konsultasi dulu', () => { s.t = 'Konsultasi dokter'; askDate(); }]]);
+  }
+  async function askDate() {
+    const d = await bot('Mau datang tanggal berapa?<input type="date" aria-label="Tanggal kunjungan">');
+    const inp = d.querySelector('input');
+    inp.min = new Date().toISOString().slice(0, 10);
+    inp.focus();
+    inp.addEventListener('change', () => {
+      if (!inp.value) return;
+      s.tgl = new Date(inp.value + 'T00:00').toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+      inp.disabled = true; me(s.tgl);
+      s.b ? summary() : askBranch();
+    }, {once: true});
+  }
+  async function askBranch() {
+    await bot('Di cabang mana?');
+    opts(BR.map(b => [b.n, () => { s.b = b; setBranch(b); summary(); }]));
+  }
+  async function summary() {
+    const text = `Halo admin VenDe ${s.b.n}, saya ingin booking.\nNama: ${s.nama}\nTreatment: ${s.t}\nTanggal: ${s.tgl}\nMohon info ketersediaan jadwalnya. Terima kasih.`;
+    await bot(`Ringkasan booking:<ul><li>Nama: ${esc(s.nama)}</li><li>Treatment: ${s.t}</li><li>Tanggal: ${s.tgl}</li><li>Cabang: VenDe ${s.b.n}</li></ul>Tekan tombol di bawah untuk mengirim ke admin ${s.b.n}.<br>${waBtn(s.b.wa, text, 'Kirim ke WA ' + s.b.n)}`);
+    opts([['Ganti cabang', askBranch]]);
+  }
+}
+
+// ---------- backend ----------
+async function askAI(text) {
+  if (location.protocol === 'file:') return null;
+  const branchCtx = myBranch ? [{role: 'user', content: `Cabang pilihan saya: ${myBranch.n}`}, {role: 'assistant', content: `Baik kak, aku catat cabang ${myBranch.n} ya.`}] : [];
+  const history = [...branchCtx, ...aiHistory.slice(-4)];
+  try {
+    const res = await fetch('/demo/chat', {
+      method: 'POST', headers: {'content-type': 'application/json'}, signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({session_id: SESSION, message: text, history}),
+    });
+    return res.ok ? await res.json() : null;
+  } catch { return null; }
+}
+const adminButton = () => myBranch
+  ? waBtn(myBranch.wa, `Halo admin VenDe ${myBranch.n}, saya ada pertanyaan.`, 'Chat admin ' + myBranch.n)
+  : waBtn(WA_CONSULT, 'Halo admin VenDe, saya ada pertanyaan.', 'Chat admin VenDe');
+
+async function ai(text) {
+  const wait = bubble(TYPING, 'bot');
+  $('#chat-sub').textContent = 'sedang mengetik...';
+  const r = await askAI(text);
+  wait.remove();
+  if (!r || r.kind === 'quota') { await bot(`Maaf ya kak, chat di web sedang tidak tersedia. Langsung hubungi admin kami lewat WhatsApp aja ya.<br>${adminButton()}`); return; }
+  if (r.kind === 'limit') { await bot(esc(r.reply)); return; }
+  if (r.kind === 'hand') { await bot(`Mohon maaf kak, pertanyaan ini lebih tepat dijawab admin kami langsung lewat WhatsApp supaya penanganannya aman ya.<br>${adminButton()}`); return; }
+  // server menolak riwayat > 1200 karakter dan memotongnya ke 400
+  aiHistory.push({role: 'user', content: text.slice(0, 400)}, {role: 'assistant', content: r.reply.slice(0, 400)});
+  saveChat();
+  await bot(formatReply(r.reply) + (r.offer_handoff ? `<br>${adminButton()}` : ''));
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const text = input.value.trim(); if (!text) return;
+  input.value = ''; me(text);
+  log.querySelectorAll('.opts').forEach(o => o.remove());
+  const fn = pending; pending = null; input.placeholder = 'Ketik pesan...';
+  fn ? fn(text) : ai(text);
+});
+
+async function openChat(intent, arg) {
+  chat.hidden = false; $('.fab').style.visibility = 'hidden';
+  if (!started) {
+    started = true;
+    const day = document.createElement('div'); day.className = 'chat-day'; day.textContent = 'Hari ini'; log.append(day);
+    if (chatMsgs.length) chatMsgs.forEach(m => renderMsg(m.who, m.html, m.time));
+    else await bot('halo kak, selamat datang di VenDe Aesthetic &amp; Anti-Aging Clinic 😊 mau tanya treatment, harga, atau cabang? tulis aja di sini ya');
+  }
+  log.querySelectorAll('.opts').forEach(o => o.remove()); pending = null;
+  if (intent === 'book') return book(arg);
+  if (intent === 'consult') { const q = 'Saya mau konsultasi dokter gratis'; me(q); return ai(q); }
+  input.focus();
+}
+$('#chat-close').onclick = () => { chat.hidden = true; $('.fab').style.visibility = ''; };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!modal.hidden) $('#modal-x').click(); else if (!chat.hidden) $('#chat-close').click();
+});
+document.addEventListener('click', e => { const c = e.target.closest('[data-chat]'); if (c) openChat(c.dataset.chat, c.dataset.arg); });
+</script>
+</body>
+</html>

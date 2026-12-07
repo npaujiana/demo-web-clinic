@@ -1,0 +1,24 @@
+# Kata kunci tambahan khusus VenDe.
+# human: keluhan kondisi kulit setelah treatment selalu ditangani staf, tidak dijawab AI.
+# Sengaja TIDAK memuat "dokter": pasien VenDe sering bertanya soal dokter/konsultasi gratis.
+human:
+  - perih setelah
+  - iritasi
+  - kemerahan parah
+  - bengkak
+  - gatal
+  - alergi
+  - melepuh
+  - bruntusan setelah
+  - efek samping
+  - jadi jerawatan
+  - hamil
+  - menyusui
+  - bumil
+sensitive:
+  - sudah dp
+  - udah dp
+  - udah transfer
+  - udah bayar
+  - reschedule booking saya
+  - batalkan booking

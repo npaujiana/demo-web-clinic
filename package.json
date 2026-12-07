@@ -1,0 +1,11 @@
+{
+  "name": "vende-demo",
+  "private": true,
+  "scripts": {
+    "eval": "promptfoo eval -c tests/promptfooconfig.yaml --no-cache -j 2",
+    "eval:view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "^0.127.0"
+  }
+}
